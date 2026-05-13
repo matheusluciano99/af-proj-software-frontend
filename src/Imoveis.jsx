@@ -30,6 +30,10 @@ export default function ImoveisApp() {
     if (isAuthenticated) fetchToken();
   }, [isAuthenticated, getAccessTokenSilently]);
 
+  useEffect(() => {
+    if (token) fetchImoveis();
+  }, [token]);
+
   if (!isAuthenticated) return <LoginButton />;
 
   async function fetchImoveis() {
